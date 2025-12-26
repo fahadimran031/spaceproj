@@ -1,0 +1,34 @@
+# # application.properties
+# # Import dotenv file
+# # spring.config.import=dotenv:
+
+# # PostgreSQL Configuration
+# spring.datasource.url=jdbc:postgresql://wased-chefalicious-10d4.j.aivencloud.com:19933/spring?ssl=true&sslmode=require
+# spring.datasource.username=avnadmin
+# spring.datasource.password=
+# spring.datasource.driver-class-name=org.postgresql.Driver
+
+# # Hibernate
+# spring.jpa.hibernate.ddl-auto=update
+# spring.jpa.show-sql=true
+# spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+
+# # Server Port (Optional)
+# server.port=7860
+
+# # NASA API config - value pulled from .env
+# # nasa.api.key=J5jHcRqSsGKGsvFwbmKqbGpcHsCkNSkmln8DngVu
+# # openrouter.api.key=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
+# PostgreSQL Configuration
+spring.datasource.url=${DB_URL}
+spring.datasource.username=${DB_USER}
+spring.datasource.password=${DB_PASSWORD}
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# Hibernate
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+
+# Server Port
+server.port=7860

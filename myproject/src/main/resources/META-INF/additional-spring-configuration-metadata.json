@@ -1,0 +1,37 @@
+{"properties": [
+  {
+    "name": "GEMINI_API_KEY",
+    "type": "java.lang.String",
+    "description": "A description for 'GEMINI_API_KEY'"
+  },
+  {
+    "name": "gemini.api.key",
+    "type": "java.lang.String",
+    "description": "A description for 'gemini.api.key'"
+  },
+  {
+    "name": "app.upload.dir",
+    "type": "java.lang.String",
+    "description": "A description for 'app.upload.dir'"
+  },
+  {
+    "name": "app.admin.sha256",
+    "type": "java.lang.String",
+    "description": "A description for 'app.admin.sha256'"
+  },
+  {
+    "name": "spring.mvc.cors.mappings.[/api/**].allowed-origins",
+    "type": "java.lang.String",
+    "description": "A description for 'spring.mvc.cors.mappings.[/api/**].allowed-origins'"
+  },
+  {
+    "name": "spring.mvc.cors.mappings.[/api/**].allowed-methods",
+    "type": "java.lang.String",
+    "description": "A description for 'spring.mvc.cors.mappings.[/api/**].allowed-methods'"
+  },
+  {
+    "name": "GEMINI_API_KEY",
+    "type": "java.lang.String",
+    "description": "A description for 'GEMINI_API_KEY'"
+  }
+]}

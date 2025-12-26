@@ -1,0 +1,271 @@
+/* ===== Root + fluid scale ===== */
+:root {
+  --base-w: 1440;
+  --base-h: 900;
+  --scale-w: calc(100vw / var(--base-w));
+  --scale-h: calc(100vh / var(--base-h));
+  --ui-scale: clamp(0.5, min(var(--scale-w), var(--scale-h)), 1);
+
+  --nav-hs: clamp(48px, 48px + 6px * var(--ui-scale), 60px);
+  --welcome-solar-h: clamp(72px, 12vmin, 160px);
+
+  --fs-xs: clamp(0.72rem, 0.65rem + 0.25vw, 0.9rem);
+  --fs-sm: clamp(0.85rem, 0.8rem + 0.35vw, 1.05rem);
+  --fs-md: clamp(1rem, 0.95rem + 0.45vw, 1.25rem);
+  --fs-lg: clamp(1.25rem, 1.1rem + 0.8vw, 1.75rem);
+  --fs-xl: clamp(1.6rem, 1.3rem + 1.1vw, 2.4rem);
+}
+
+/* ===== Global ===== */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  color: #fff;
+  background: radial-gradient(circle at bottom center, #0b1530 0%, #06102a 60%, #020614 100%);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Noto Sans", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button { background: none; border: none; padding: 0; cursor: pointer; color: inherit; }
+
+/* ===== Canvas container (full viewport) ===== */
+.canvas-container {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  position: fixed; top: 0; left: 0;
+  height: var(--nav-h); width: 100%;
+  display: flex; align-items: center;
+  padding: 0 clamp(14px, 2.6vmin, 24px);
+  z-index: 100;
+  background: transparent;
+}
+
+.navbar-left { display: flex; align-items: center; gap: clamp(8px, 1.4vmin, 12px); }
+
+.logo-image {
+  width: clamp(28px, 3.4vmin, 40px);
+  height: clamp(28px, 3.4vmin, 40px);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.logo-text {
+  color: #ffffff;
+  font-size: clamp(1.2rem, 1.2rem + 0.6vw, 1.8rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 8px rgba(255,255,255,0.4);
+}
+
+/* ===== Welcome title (fixed, with reserved space) ===== */
+/* Welcome title position/scale */
+/* Heading position/look stays the same */
+/* (keep your existing root vars/global rules) */
+
+/* Welcome title (unchanged look) */
+.welcome-solar-title {
+  position: fixed;
+  top: 10vh; 
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  margin: 0;
+  color: #fff;
+  font-weight: 800;
+  font-size: clamp(1.5rem, 1rem + 3vw, 3rem);
+  line-height: 1.2;
+  text-align: center;
+  max-width: min(90vw, 880px);
+  text-shadow: 0 0 12px rgba(255,255,255,0.7);
+  pointer-events: none;
+  white-space: pre-line; /* allow \n from JS typewriter */
+}
+
+/* Blinking caret used while JS typewriter runs */
+.typing-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: #fff;
+  margin-left: 2px;
+  vertical-align: -0.1em;
+  animation: caretBlink 0.75s step-end infinite;
+}
+@keyframes caretBlink { 50% { opacity: 0; } }
+
+/* ===== Planet fact card (centered above bottom) ===== */
+.planet-card {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: clamp(16px, 4vmin, 28px);
+  z-index: 12;
+
+  /* smaller width */
+  width: clamp(220px, 36vw, 400px);
+  background: rgba(8, 14, 32, 0.86);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.45);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  pointer-events: auto;
+  animation: cardIn 220ms ease-out both;
+}
+@keyframes cardIn {
+  from { transform: translate(-50%, 8px); opacity: 0; }
+  to   { transform: translate(-50%, 0);   opacity: 1; }
+}
+
+.planet-card--locked {
+  border-color: rgba(127, 200, 255, 0.35);
+  box-shadow: 0 10px 28px rgba(32,120,255,0.25);
+}
+
+.planet-card__close {
+  position: absolute;
+  top: 6px; right: 8px;
+  width: 24px; height: 24px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  font-size: 1rem; line-height: 1;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.12);
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+.planet-card__close:hover { background: rgba(255,255,255,0.12); transform: scale(1.05); }
+
+.planet-card__img {
+  display: block; width: 100%;
+  /* smaller height */
+  height: clamp(100px, 18vmin, 160px);
+  object-fit: cover;
+  background: #0a0f24;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  user-select: none; pointer-events: none;
+}
+
+.planet-card__body {
+  /* tighter padding */
+  padding: clamp(8px, 1.6vmin, 12px) clamp(10px, 2.4vmin, 14px);
+}
+
+.planet-card__title {
+  margin: 0 0 6px 0;
+  /* smaller title */
+  font-size: clamp(1rem, 0.75rem + 1vw, 1.25rem);
+  font-weight: 800; letter-spacing: 0.02em;
+  text-align: center;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+}
+
+.planet-card__facts {
+  margin: 0; padding: 0 0 4px 1em;
+  list-style: disc;
+  /* smaller facts font */
+  font-size: clamp(0.82rem, 0.72rem + 0.45vw, 0.98rem);
+  line-height: 1.3; color: #e9f1ff;
+}
+.planet-card__facts li { margin: 3px 0; }
+.planet-card__facts strong { color: #bfe1ff; font-weight: 700; }
+
+.planet-card__note { opacity: 0.7; font-size: 0.85em; margin-left: 4px; }
+
+.planet-card__hint {
+  margin-top: 6px;
+  font-size: clamp(0.7rem, 0.65rem + 0.3vw, 0.85rem);
+  color: #a8c8ff; opacity: 0.8; text-align: center;
+}
+
+/* mobile: still edge-to-edge but with smaller margins */
+@media (max-width: 560px) {
+  .planet-card { width: calc(100vw - 32px); }
+}
+
+/* ===== Astronaut CTA buttons ===== */
+.astronaut-wrapper {
+  position: fixed;
+  right: clamp(14px, 3vmin, 40px);
+  bottom: clamp(12px, 2.8vmin, 40px);
+  z-index: 10;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  transition: transform 0.3s ease;
+}
+.astronaut-wrapper:hover { transform: scale(1.05); }
+
+.astronaut-wrapper--left {
+  right: auto;
+  left: clamp(14px, 3vmin, 40px);
+}
+
+/* Chat bubble */
+.chat-bubble {
+  position: relative;
+  background: #4ea3ff;
+  color: #fff;
+  padding: clamp(6px, 1.2vmin, 10px) clamp(10px, 2vmin, 16px);
+  border-radius: 18px;
+  font-size: clamp(0.72rem, 0.68rem + 0.4vw, 0.95rem);
+  max-width: clamp(160px, 26vmin, 240px);
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.chat-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%; transform: translateX(-50%);
+  border-top: 8px solid #4ea3ff;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+}
+
+/* Astronaut image */
+.astronaut-image {
+  width: clamp(52px, 6.2vmin, 74px);
+  height: clamp(52px, 6.2vmin, 74px);
+  transition: transform 0.4s ease;
+}
+.astronaut-wrapper:hover .astronaut-image,
+.astronaut-wrapper--left:hover .astronaut-image {
+  transform: rotate(-5deg) scale(1.05);
+}
+
+/* ===== Loader ===== */
+.loader-overlay {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: #000;
+  color: #fff;
+  z-index: 1000;
+  font-size: var(--fs-md);
+}
+.loader-image {
+  width: clamp(84px, 10vmin, 120px);
+  height: clamp(84px, 10vmin, 120px);
+  margin-bottom: 12px;
+  border-radius: 50%;
+  animation: spin 2.5s linear infinite;
+}
+@keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+/* ===== Small tweaks ===== */
+@media (max-width: 520px) {
+  .welcome-solar-title { max-width: 92vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

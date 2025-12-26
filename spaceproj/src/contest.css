@@ -1,0 +1,362 @@
+/* ======= Global page background (whole page) — ultra responsive ======= */
+html, body {
+  margin: 0;
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* -------------------------------
+   Theme + Background
+   (Edit ONLY --bg-image)
+-------------------------------- */
+:root{
+  /* colors (unchanged) */
+  --bg-page:#0b0f28;
+  --fg:#e8f7ff;
+  --panel:#07162d;
+  --panel-border:#17325d;
+  --form:#081a33;
+  --form-border:#15325e;
+  --input:#0a1f3d;
+  --input-border:#244a84;
+  --chip1:#1a3f78;
+  --chip2:#12406b;
+  --btn-like:#184a2a;
+  --btn-like-fg:#c8ffd6;
+  --btn-flat:#12335a;
+  --btn-flat-fg:#dff3ff;
+  --btn-danger:#5a1220;
+  --winner:#4b2d1a;
+  --winner-active:#7c3f1b;
+  --runner:#3c1a4b;
+  --runner-active:#60256f;
+  --banner:#0a2c55;
+  --banner-border:#2e5e9a;
+
+  /* EDIT THIS: fixed background image only */
+  --bg-image: url("/freda.jpeg");
+
+  /* ===== Fluid scales ===== */
+  /* spacing */
+  --space-1: clamp(4px, 0.35vmin, 8px);
+  --space-2: clamp(6px, 0.6vmin, 10px);
+  --space-3: clamp(8px, 0.9vmin, 12px);
+  --space-4: clamp(10px, 1.2vmin, 16px);
+  --space-5: clamp(12px, 1.6vmin, 20px);
+  --space-6: clamp(14px, 2vmin, 24px);
+
+  /* type */
+  --fs-12: clamp(11px, 1.1vmin, 12px);
+  --fs-14: clamp(12px, 1.3vmin, 14px);
+  --fs-16: clamp(13px, 1.6vmin, 16px);
+  --fs-18: clamp(14px, 1.8vmin, 18px);
+  --fs-20: clamp(16px, 2vmin, 20px);
+  --fs-24: clamp(18px, 2.4vmin, 24px);
+
+  /* radii & shadows */
+  --r-6: 6px;
+  --r-8: 8px;
+  --r-10: 10px;
+  --r-12: 12px;
+  --r-14: 14px;
+  --shadow-md: 0 8px 24px rgba(0,0,0,.25);
+}
+
+/* Base body */
+body{
+  color: var(--fg);
+  background-color: var(--bg-page);
+  min-height: 100dvh; /* safe on mobile */
+  line-height: 1.45;
+}
+
+/* Fixed fullscreen background layer
+   (kept: your stationary image approach) */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    var(--bg-page),
+    /* use image-set if available, falls back to url */
+    image-set(var(--bg-image) type("image/jpeg") 1x, var(--bg-image) 2x);
+  background-position:center;
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-attachment:fixed;
+  will-change:transform;
+}
+
+/* Readability vignette */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.22), rgba(0,0,0,.48));
+}
+
+/* Prefer reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important; }
+}
+
+/* Focus visible for keyboard users */
+:focus-visible{
+  outline: 2px solid #7cc3ff;
+  outline-offset: 2px;
+}
+
+/* ================== Layout & Components ================== */
+
+.contest-wrapper{
+  /* fluid max width and gutters */
+  inline-size: min(100% - 2*clamp(12px, 4vw, 32px), 1040px);
+  margin-inline: auto;
+  padding-block: var(--space-5);
+  container-type: inline-size; /* enables container queries where supported */
+  container-name: contest;
+  content-visibility: auto; /* perf: skip offscreen layout */
+}
+
+.contest-header h1{ 
+  margin: 0 0 var(--space-2); 
+  font-size: clamp(20px, 3.6vmin, 32px);
+}
+.contest-header ul{ 
+  margin: var(--space-2) 0 0 var(--space-4); 
+  font-size: var(--fs-14);
+}
+
+.admin-toggle{ 
+  display:flex; gap:var(--space-2); align-items:center; margin-top:var(--space-2);
+  flex-wrap: wrap;
+}
+.admin-toggle .flat.upload input{ display:none; }
+
+.flat{
+  background: var(--btn-flat);
+  border:none; color: var(--btn-flat-fg);
+  padding: clamp(8px, 1.4vmin, 10px) clamp(10px, 2vmin, 14px);
+  border-radius: var(--r-8); cursor:pointer;
+  min-height: 40px;
+}
+.flat.danger{ background: var(--btn-danger); }
+
+.contest-form{
+  background: var(--form);
+  border: 1px solid var(--form-border);
+  padding: var(--space-5);
+  border-radius: var(--r-12);
+  margin-top: var(--space-5);
+  color: var(--fg);
+}
+.contest-form .row{
+  display:flex; align-items:center; gap:var(--space-3); margin-bottom:var(--space-3);
+  flex-wrap: wrap; /* prevent overflow on narrow viewports */
+}
+.contest-form textarea{
+  width:100%; min-height: clamp(120px, 20vmin, 200px);
+  resize: vertical; border-radius: var(--r-10);
+  border:1px solid var(--input-border); padding: var(--space-3);
+  background: var(--input); color: var(--fg);
+  font-size: var(--fs-16);
+}
+.contest-form select,
+.contest-form input[type="file"]{
+  background: var(--input); color: var(--fg);
+  border:1px solid var(--input-border);
+  border-radius: var(--r-8);
+  padding: clamp(6px, 1.2vmin, 8px) clamp(8px, 1.6vmin, 10px);
+  min-height: 40px;
+  font-size: var(--fs-14);
+}
+.count{ margin-left:auto; opacity:.8; font-size: var(--fs-12); }
+.count.warn{ color:#ffd36f; }
+.contest-form .file{ display:flex; align-items:center; gap:var(--space-3); cursor:pointer; flex-wrap: wrap; }
+
+.preview{ display:flex; align-items:center; gap:var(--space-2); flex-wrap: wrap; }
+.preview img{
+  max-height: clamp(64px, 12vmin, 100px);
+  border-radius: var(--r-8); border:1px solid #20406f;
+  inline-size: auto; block-size: auto;
+}
+
+.agree{ display:flex; gap:var(--space-2); align-items:center; margin: var(--space-2) 0; flex-wrap: wrap; }
+.contest-form button[type="submit"]{
+  padding: clamp(8px, 1.6vmin, 10px) clamp(12px, 2.4vmin, 16px);
+  border:none; border-radius: var(--r-10); background:#2f79ff; color:white; cursor:pointer;
+  min-height: 44px; font-size: var(--fs-16);
+}
+
+.tiny-hint{ font-size: var(--fs-12); opacity:.78; margin-top: var(--space-2); }
+
+.contest-toolbar{
+  display:flex; justify-content:space-between; gap:var(--space-3); margin: var(--space-4) 0;
+  flex-wrap: wrap;
+}
+.contest-toolbar .search{
+  flex:1; min-width: 220px;
+  padding: clamp(8px, 1.6vmin, 10px) clamp(10px, 2vmin, 12px);
+  border-radius: var(--r-10);
+  border:1px solid var(--input-border);
+  background: var(--input); color: var(--fg);
+  font-size: var(--fs-14);
+}
+.contest-toolbar select{
+  background: var(--input); color: var(--fg);
+  border:1px solid var(--input-border);
+  border-radius: var(--r-8);
+  padding: clamp(6px, 1.2vmin, 8px) clamp(8px, 1.6vmin, 10px);
+  min-height: 40px; font-size: var(--fs-14);
+}
+
+.contest-entries h2{ margin: var(--space-3) 0; font-size: var(--fs-18); }
+.contest-entry{
+  background: var(--panel);
+  border:1px solid var(--panel-border);
+  border-radius: var(--r-14);
+  padding: var(--space-4);
+  margin: var(--space-3) 0;
+  color: var(--fg);
+}
+.contest-entry.reviewed{ outline:1px dashed #2e76ff66; outline-offset: 2px; }
+
+.entry-top{
+  display:flex; align-items:center; gap:var(--space-2);
+  font-size: var(--fs-12); opacity:.9; flex-wrap: wrap;
+}
+.badge{ background:var(--chip1); padding:2px 8px; border-radius:999px; }
+.chip{ background:var(--chip2); padding:2px 8px; border-radius:999px; }
+.dot{ opacity:.6; }
+
+.entry-media img{
+  max-width:100%; height:auto; display:block;
+  border-radius: var(--r-10);
+  border:1px solid #1c3f73;
+  margin: var(--space-3) 0;
+}
+
+.entry-text{
+  white-space: pre-wrap; margin: var(--space-2) 0 var(--space-4);
+  overflow-wrap: anywhere;
+}
+
+.entry-actions{
+  display:flex; flex-wrap:wrap; gap:var(--space-2); align-items:center;
+}
+.entry-actions .like,
+.pick-winner,
+.runner{
+  border:none; border-radius: var(--r-10);
+  padding: clamp(6px, 1.2vmin, 8px) clamp(10px, 1.8vmin, 12px);
+  cursor:pointer; min-height: 40px; font-size: var(--fs-14);
+}
+.entry-actions .like{ background:var(--btn-like); color:var(--btn-like-fg); }
+.pick-winner{ background:var(--winner); color:#ffe9d6; }
+.pick-winner.active{ background:var(--winner-active); }
+.runner{ background:var(--runner); color:#f1d6ff; }
+.runner.active{ background:var(--runner-active); }
+.review{ display:flex; align-items:center; gap:var(--space-2); flex-wrap: wrap; }
+
+.contest-winner-banner{
+  position: sticky; bottom: 10px;
+  background: var(--banner); border:1px solid var(--banner-border);
+  color: var(--fg); padding: var(--space-4);
+  border-radius: var(--r-12);
+  display:flex; align-items:center; gap:var(--space-3);
+  box-shadow: 0 8px 28px #0007;
+  backdrop-filter: blur(2px);
+}
+.confetti{ animation: wobble 1.2s ease-in-out infinite; }
+.confetti:nth-child(1){ animation-delay:.2s; }
+@keyframes wobble{
+  0%{ transform: translateY(0) rotate(0deg); }
+  50%{ transform: translateY(-3px) rotate(8deg); }
+  100%{ transform: translateY(0) rotate(0deg); }
+}
+
+/* ================== Modal (Password) ================== */
+.modal-backdrop{
+  position:fixed; inset:0;
+  background: rgba(0,0,0,.4);
+  display:grid; place-items:center;
+  z-index:9999;
+  padding: clamp(8px, 3vw, 24px);
+}
+.modal{
+  background:#fff; color:#111;
+  padding: clamp(14px, 3.6vmin, 20px);
+  border-radius: var(--r-8);
+  width: min(92svw, 420px);
+  box-shadow: 0 10px 30px rgba(0,0,0,.2);
+}
+.modal h3{ margin: 0 0 .75rem; font-size: clamp(16px, 2.4vmin, 20px); }
+.modal input[type="password"]{
+  width: 100%;
+  padding: .6rem .7rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: clamp(14px, 1.8vmin, 16px);
+  min-height: 40px;
+  box-sizing: border-box;
+}
+.modal .error{ color:#c00; font-size: clamp(12px, 1.6vmin, 14px); margin-top: .5rem; }
+.modal-actions{
+  display:flex; gap:.5rem; justify-content:flex-end; margin-top:.75rem; flex-wrap: wrap;
+}
+.modal-actions button{
+  min-height:40px; padding:.5rem .8rem; border-radius:6px; border:1px solid #ddd; background:#f6f7fb; cursor:pointer;
+  font-size: clamp(14px, 1.8vmin, 16px);
+}
+
+/* ================== Responsive Tweaks ================== */
+
+/* Phones / narrow viewports */
+@media (max-width: 520px){
+  .contest-toolbar{ flex-direction: column; }
+  .contest-form .row{ flex-direction: column; align-items: stretch; }
+  .entry-top{ font-size: var(--fs-12); }
+  .contest-entries h2{ font-size: var(--fs-18); }
+}
+
+/* Landscape / wide ratio: give breathing room */
+@media (min-aspect-ratio: 16/9){
+  .contest-wrapper{ padding-block: clamp(8px, 3vmin, 40px); }
+}
+
+/* High-density screens: soften shadows slightly */
+@media (min-resolution: 2dppx){
+  .contest-winner-banner{ box-shadow: 0 6px 22px rgba(0,0,0,.28); }
+}
+
+/* Safe areas for devices with notches */
+@supports (padding: max(0px)){
+  .contest-wrapper{
+    padding-inline: max(var(--space-4), env(safe-area-inset-left));
+    padding-inline-end: max(var(--space-4), env(safe-area-inset-right));
+  }
+}
+
+/* Container queries: scale internals when the wrapper is narrow */
+@supports (container-type: inline-size){
+  @container contest (max-width: 520px){
+    .flat,
+    .contest-form select,
+    .contest-form input[type="file"],
+    .entry-actions .like,
+    .pick-winner,
+    .runner{
+      width: 100%;
+    }
+    .contest-toolbar .search{ min-width: 0; }
+  }
+}
+
+/* Fallback if dvh/svw unsupported */
+@supports not (height: 100dvh){
+  body{ min-height: 100vh; }
+}

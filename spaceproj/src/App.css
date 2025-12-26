@@ -1,0 +1,723 @@
+/* ================== FONTS LOADED IN HTML ==================
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Cursive:wght@400..700&family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
+================================================================ */
+
+/* ================== CSS CUSTOM PROPERTIES ================== */
+:root {
+  /* Typography */
+  --font-ui: "Orbitron", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, sans-serif;
+  --font-accent: "Edu NSW ACT Cursive", cursive;
+  --font-body: "Edu NSW ACT Cursive", cursive; /* change to var(--font-ui) if you want Orbitron body */
+
+  /* Effects */
+  --card-hover-scale: 1.08;
+  --card-hover-translate: -10px;
+
+  /* Z-index scale */
+  --z-background: 0;
+  --z-content: 2;
+  --z-loader: 5;
+  --z-ui: 10;
+  --z-floating: 20;
+  --z-footer: 50;
+  --z-navbar: 100;
+  --z-tooltip: 200;
+  --z-game-astronaut: 999;
+  --welcome-h: clamp(90px, 14vmin, 190px);
+
+  /* NEW: navbar height var (used to compute safe spacing) */
+  --nav-h: 48px;
+}
+
+/* ================== GLOBAL / RESET ================== */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: radial-gradient(circle at bottom center, #4ea3ff 0%, #1a50c7 20%, #021b44 60%, #414143 100%);
+  color: #fff;
+  font-family: var(--font-body);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ================== FONT UTILITIES ================== */
+.orbitron {
+  font-family: "Orbitron", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+.orbitron-w-400 { font-weight: 400; }
+.orbitron-w-500 { font-weight: 500; }
+.orbitron-w-600 { font-weight: 600; }
+.orbitron-w-700 { font-weight: 700; }
+.orbitron-w-800 { font-weight: 800; }
+.orbitron-w-900 { font-weight: 900; }
+
+.edu-cursive {
+  font-family: "Edu NSW ACT Cursive", cursive;
+  font-style: normal;
+  font-variation-settings: "wght" 500; /* browser may map via font-weight too */
+}
+
+/* Quick helpers */
+.unique-font { 
+  font-family: var(--font-ui);
+  font-weight: 500;
+  letter-spacing: 0.8px;
+}
+.fancy-title { font-family: var(--font-accent); }
+
+/* Headings & UI default to Orbitron for a futuristic feel */
+h1, h2, h3, h4, h5, h6,
+.navbar, .custom-card .title,
+.planet-left-title, .planet-right-title,
+.footer-brand, .navbar-logo-text {
+  font-family: var(--font-ui);
+}
+
+/* ================== LAYOUT ================== */
+.app-root {
+  width: 100vw;
+  min-height: 100vh;
+  background: radial-gradient(circle at bottom center, #4ea3ff 0%, #1a50c7 20%, #021b44 60%, rgb(184, 187, 194) 100%);
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.bg-video {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: var(--z-background);
+  pointer-events: none;
+}
+
+.top-cards {
+  width: 100vw;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  z-index: var(--z-content);
+  position: relative;
+  margin-top: 0rem;
+  padding: 0 2rem;
+}
+
+.planet-sections {
+  width: 100vw;
+  margin-top: 4rem;
+}
+
+.welcome-title{
+  position: static;           /* or remove position entirely */
+  display: block;
+  margin: calc(var(--nav-h) + 10px) auto 1rem; /* below navbar */
+  text-align: center;
+  max-width: min(90vw, 820px);
+  font-size: clamp(1.4rem, 8vw, 3.2rem);
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  text-shadow: 0 4px 24px #000;
+}
+
+/* ================== PLANET CANVAS ================== */
+.planet-canvas-wrapper {
+  width: 70vh;
+  height: 70vh;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  box-shadow: 0 0 40px 8px rgba(206, 108, 28, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.planet-canvas {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  transition: opacity 0.3s ease-in-out;
+}
+
+/* ================== PLANET SECTION WRAPPER ================== */
+.planet-section {
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-margin-top: 80px;
+  padding: 4rem 2rem;
+}
+
+.planet-section-wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1400px;
+  gap: 2rem;
+  position: relative;
+}
+
+.planet-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  align-items: stretch;
+  padding: 2rem 1rem;
+  width: 100%;
+}
+
+/* ================== LEFT CARD ================== */
+.planet-left-card {
+  background: rgba(225, 225, 225, 0.1);
+  color: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 24px 2px rgba(216, 213, 210, 0.5);
+  padding: 2rem;
+  flex: 1 1 260px;
+  max-width: 320px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(6px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin: 0 auto;
+  font-family: var(--font-body);
+}
+
+.planet-left-title {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  font-family: var(--font-ui);
+}
+
+/* ================== RIGHT CARD ================== */
+.planet-right-card {
+  background: rgba(225, 225, 255, 0.1);
+  color: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 24px 2px rgba(216, 213, 210, 0.5);
+  padding: 2rem 2rem;
+  min-width: 260px;
+  max-width: 320px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(6px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  align-self: flex-end;
+  margin-right: 0;
+  margin-left: auto;
+  font-family: var(--font-body);
+}
+
+.planet-right-title {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  font-family: var(--font-ui);
+}
+
+/* ================== HOVER EFFECTS FOR CARDS ================== */
+.planet-right-card:hover,
+.planet-left-card:hover,
+.custom-card:hover {
+  transform: scale(var(--card-hover-scale)) translateY(var(--card-hover-translate));
+  box-shadow: 0 6px 40px 14px rgba(112, 112, 112, 0.8);
+}
+
+/* ================== CARD FACTS ================== */
+.planet-left-facts {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+  margin: 0;
+}
+
+/* ================== CUSTOM CARD (TOP CARDS) ================== */
+.custom-card {
+  width: 260px;
+  height: 180px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 0 20px 4px rgba(105, 105, 104, 0.5);
+  padding: 1rem;
+  margin: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  backdrop-filter: blur(6px);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+}
+
+/* ================== LOADER ================== */
+.planet-loading-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: var(--z-loader);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.loader {
+  width: 48px;
+  height: 48px;
+  border: 5px solid #FFF;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ================== SKELETON LOADER FOR PLANET ================== */
+.planet-skeleton-loader {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.skeleton-planet,
+.skeleton-text {
+  background: linear-gradient(90deg, #4e5b7d 25%, #7d8ba3 50%, #4e5b7d 75%);
+  background-size: 400% 400%;
+  animation: shimmer 1.2s linear infinite;
+  opacity: 0.45;
+}
+
+.skeleton-planet {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin: 0 auto;
+}
+
+.skeleton-text {
+  height: 18px;
+  border-radius: 8px;
+  margin: 6px auto;
+  opacity: 0.3;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* ================== NAVBAR ================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  z-index: var(--z-navbar);
+  box-shadow: 0 4px 8px rgba(216, 213, 210, 0.5);
+  font-family: var(--font-ui);
+  font-size: 1.2rem;
+  backdrop-filter: blur(4px);
+}
+
+.navbar-title {
+  margin-left: 2.5rem;
+  font-weight: 500;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+.navbar-logo-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: 1.5rem;
+}
+
+.navbar-logo-img { width: 30px; height: 30px; }
+
+.navbar-logo-text {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  font-family: var(--font-ui);
+}
+
+/* ================== NAVBAR ICONS ================== */
+.navbar-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: 3.5rem;
+  height: 48px;
+}
+
+.navbar-chat-icon,
+.navbar-user-icon,
+.navbar-contest-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: transform 0.2s ease, background 0.2s ease;
+  position: relative;
+  background: transparent;
+}
+
+.navbar-chat-icon:hover,
+.navbar-user-icon:hover,
+.navbar-contest-icon:hover {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.navbar-chat-icon img,
+.navbar-user-icon img,
+.navbar-contest-icon img {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.navbar-chat-icon:focus-visible,
+.navbar-user-icon:focus-visible,
+.navbar-contest-icon:focus-visible {
+  outline: 2px solid #8ec8ff;
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+/* ================== NAVBAR TOOLTIP ================== */
+.navbar-signin-tooltip,
+.navbar-chat-tooltip,
+.navbar-contest-tooltip {
+  position: absolute;
+  top: 110%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(244, 244, 244, 0.08);
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  z-index: var(--z-tooltip);
+  pointer-events: none;
+  font-family: var(--font-ui);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+
+.navbar-chat-tooltip::after,
+.navbar-signin-tooltip::after,
+.navbar-contest-tooltip::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 0 6px 6px 6px;
+  border-style: solid;
+  border-color: transparent transparent rgba(244, 244, 244, 0.08) transparent;
+}
+
+/* ================== FLOATING ASTRONAUT ================== */
+.floating-astronaut {
+  position: fixed;
+  bottom: 20px;
+  z-index: var(--z-floating);
+  cursor: pointer;
+  width: 80px;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+.floating-astronaut img {
+  width: 100%;
+  height: auto;
+  animation: float 4s ease-in-out infinite;
+}
+.floating-astronaut:hover { transform: scale(1.1) rotate(-5deg); }
+.floating-astronaut.left { left: 20px; }
+.floating-astronaut.right { right: 20px; }
+
+@keyframes float {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+.sound-toast {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  background: rgba(15, 21, 34, 0.9);
+  color: #e6ebf5;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 20px rgba(0,0,0,.35);
+}
+
+.sound-toast:hover {
+  transform: translateX(-50%) translateY(-1px);
+}
+
+
+/* ================== ASTRONAUT CHAT BUBBLES ================== */
+.astronaut-chat-bubble-left,
+.astronaut-chat-bubble-right {
+  position: absolute;
+  bottom: 95px; /* was 90px → raises them a little closer to astronaut */
+  background: rgba(255, 255, 255, 0.95);
+  color: #0a0a23;
+  padding: 6px 12px;           /* was 10px 16px → tighter bubble */
+  border-radius: 14px;         /* slightly smaller curve */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25); /* softer shadow */
+  font-size: 0.75rem;          /* was 0.85rem → text smaller */
+  max-width: 220px;            /* was 260px */
+  min-width: 140px;           /* was 180px */
+  text-align: center;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  animation: fadeInChat 0.6s ease forwards;
+  z-index: var(--z-floating);
+}
+
+.astronaut-chat-bubble-left { left: 0; transform: translateX(-30%); }
+.astronaut-chat-bubble-right { right: 0; transform: translateX(30%); }
+
+.astronaut-chat-bubble-left::after,
+.astronaut-chat-bubble-right::after {
+  content: "";
+  position: absolute;
+  bottom: -8px; /* was -10px → shorter tail to match smaller bubble */
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 8px 8px 0; /* was 10px 10px 0 */
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.95) transparent transparent transparent;
+}
+
+
+@keyframes fadeInChat {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ================== FOOTER ================== */
+.footer {
+  width: 100vw;
+  background: rgba(18, 30, 55, 0.93);
+  color: #b7c6ff;
+  text-align: center;
+  padding: 32px 0 18px 0;
+  position: relative;
+  margin-top: 6rem;
+  box-shadow: 0 -3px 18px rgba(25,35,85,0.2);
+  font-family: var(--font-ui);
+  z-index: var(--z-footer);
+}
+
+.footer-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-logo {
+  width: 28px;
+  height: 28px;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+.footer-brand {
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  font-size: 1.12rem;
+}
+
+.footer-link {
+  color: #7fc8ff;
+  margin: 0 12px;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.2s;
+}
+.footer-link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.footer-note {
+  font-size: 0.97rem;
+  color: #9fbbec;
+  margin-top: 2px;
+  opacity: 0.77;
+  font-family: var(--font-body);
+}
+
+/* ================== FLOATING GAME ASTRONAUT ================== */
+.floating-game-astronaut {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  cursor: pointer;
+  animation: floatAnimation 4s ease-in-out infinite;
+  z-index: var(--z-game-astronaut);
+}
+.game-astronaut-chat-bubble {
+  position: absolute;
+  bottom: 90%;
+  right: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  transform: translateX(10px);
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.floating-game-astronaut:hover .game-astronaut-chat-bubble {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@keyframes floatAnimation {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-15px); }
+}
+
+.floating-game-astronaut img {
+  width: 80px;
+  height: auto;
+}
+
+/* ================== RESPONSIVE DESIGN ================== */
+@media (max-width: 1024px) {
+  .planet-section-wrapper {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+  .planet-left-card,
+  .planet-right-card {
+    align-self: center;
+    text-align: center;
+    width: 90%;
+  }
+  .planet-canvas-wrapper {
+    width: 60vw;
+    height: 60vw;
+  }
+}
+
+@media (max-width: 700px) {
+  .footer-content { flex-direction: column; gap: 8px; }
+  .footer-link { margin: 0 6px; font-size: 0.98rem; }
+}
+
+@media (max-width: 520px) {
+  .navbar { padding: 0 1rem; }
+  .navbar-logo-text { font-size: 1.15rem; }
+  .navbar-icons { gap: 0.35rem; margin-right: 1.25rem; }
+}
+
+/* ========== NEW: keep cards clear of the welcome heading on smaller screens ========== */
+/* Laptop & down (≤1024px): push cards below the welcome heading */
+@media (max-width: 1024px) {
+  .top-cards {
+    /* navbar height + small gap + estimated heading height + buffer */
+    margin-top: calc(var(--nav-h) + 12px + 3.8rem + 24px);
+  }
+}
+
+/* Tablets / large phones (≤768px): heading wraps more → push further */
+@media (max-width: 768px) {
+  .top-cards {
+    margin-top: calc(var(--nav-h) + 10px + 4.4rem + 28px);
+  }
+}
+
+/* Small phones (≤520px): largest push to avoid any overlap */
+@media (max-width: 520px) {
+  .top-cards {
+    margin-top: calc(var(--nav-h) + 8px + 4.8rem + 32px);
+  }
+}
+
+/* ================== ACCESSIBILITY / MOTION PREF ================== */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
